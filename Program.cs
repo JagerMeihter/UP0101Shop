@@ -8,7 +8,6 @@ public record Item(long Id, string Name)
 
 public static class Db
 {
-    // Замените имя сервера, если у вас не SQL Server Express
     const string ConnectionString = @"Server=.\MSSQLSERVER01;Database=ShopDb;Integrated Security=True;TrustServerCertificate=True";
     static SqlCommand Command(string sql, object[] args)
     {
@@ -76,7 +75,6 @@ public static class Ui
         return button;
     }
 
-    // Копия в памяти не блокирует файл, поэтому его можно удалить при замене фото
     public static Image LoadImage(string path)
     {
         if (!File.Exists(path))
